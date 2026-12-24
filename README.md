@@ -1,138 +1,156 @@
 # AN-229 EtherCAT StarterKit
 
-![商品画像](./img/1024x1024/20260617-DSC_0575.png)
+**スイッチもLEDもブザーも、この1枚に。EtherCATを初めて触る方のための入門用スレーブです。**
 
-# 商品説明
+![EtherCAT StarterKit](./img/1024x1024/20260617-DSC_0575.png)
 
-EtherCATを初めて触る際に、入門機としてオススメするキットです。
+[手順書](#手順書) ｜ [ESIファイル](#esiファイル) ｜ [仕様](#仕様) ｜ [PDO](#pdo通信データ) ｜ [設計資料](#設計資料) ｜ [購入](#販売サイト)
 
-基板上に、表示用LED、ブザー、プッシュスイッチとトグルスイッチを搭載しています。
+## 商品説明
 
-EtherCATで制御盤（PLC）を組む際に、どのように試したら良いか　を解決する基板です。
+基板上に、表示用LED、ブザー、プッシュスイッチ、トグルスイッチを搭載しています。
+EtherCATで制御盤（PLC）を組む際に「どのように試したら良いか」を解決する基板です。
 
-産業用のデジタルINを購入せずに、当キットで押しボタンや切り替えスイッチが実現できます。
+- **デジタル入力の代わりに:** 産業用のデジタルINを購入しなくても、押しボタンや切り替えスイッチを試せます。
+- **デジタル出力の代わりに:** 産業用のデジタルOUTの動作を、LEDを見ながら確認できます。
+- **次の段階へ:** 簡単な仕組みのスレーブなので、PLC側のマッピングを変更すれば、本場の産業用機器へスムーズに移行できます。
 
-また、産業用のデジタルOUTの動作確認としても、当キットのLEDを見ながら試すことが出来ます。
+EtherCATで産業機器の開発を行う方が、最初の一歩としてPLCの扱いを学ぶ手助けになればと思い作りました。
 
-簡単な仕組みのEtherCATスレーブ機器ですので、PLC側でマッピングを変更する事で、本場の産業用機器にスムーズに移行できます。
+![各部の名前](./docs/images_starterkit/02_parts.png)
 
-EtherCATで産業機器開発を行う方に向けて、最初の一歩として、PLCの扱いを学ぶ手助けとなればと思い作りました。
+くわしくは [StarterKitの紹介](./docs/EtherCAT_StarterKit紹介.md)（[PDF](./docs/pdf/EtherCAT_StarterKit紹介.pdf)）をご覧ください。
 
-# ご利用上の注意 ##
+## 手順書
 
-本製品は、EtherCATの評価、研究、試作、学習および技術検討を目的としたものです。産業機器や設備への組み込み、その他の実運用を前提として設計・認証された製品ではありません。
+StarterKitの実機を使い、画面や実行結果を確認しながら作った手順書です。使いたい環境を選んでください。
 
-実運用に使用する場合は、利用者の責任において十分な動作確認、安全性評価および必要な対策を実施してください。本製品の使用または使用不能により生じた損害について、当方は責任を負いかねますので、あらかじめご了承ください。
+| 使う環境 | OS | 向いている方 |
+|---|---|---|
+| **CODESYS** | Windows | ラダーなどのPLCプログラムを、無料の開発環境で試したい |
+| **TwinCAT 3** | Windows | Beckhoffの環境で、スレーブの接続を確認したい |
+| **SOEM** | Ubuntu | C言語のプログラムから、手軽に動かしたい |
+| **IgH EtherCAT Master** | Ubuntu | Linuxで常時運転や短い周期の制御をしたい |
 
+### CODESYS（Windows）
 
-## ESIファイルは ![EtherCAT_ESI](https://github.com/ArtifactNoise/EtherCAT_ESI) よりダウンロードお願いします ##
+| 順番 | 手順書 | PDF |
+|:---:|---|:---:|
+| 1 | [CODESYSをインストールする](./docs/CODESYSインストール手順.md) | [PDF](./docs/pdf/CODESYSインストール手順.pdf) |
+| 2 | [StarterKitをスキャンして追加する](./docs/CODESYS_EtherCATスキャン手順.md) | [PDF](./docs/pdf/CODESYS_EtherCATスキャン手順.pdf) |
+| 3 | [ラダー（LD）でLEDを点滅させる](./docs/CODESYS_LEDを点滅させる手順.md) | [PDF](./docs/pdf/CODESYS_LEDを点滅させる手順.pdf) |
 
-# 仕様
+![CODESYSのI/Oマッピング画面](./docs/images_starterkit/04_codesys_mapping.png)
 
-- 基板サイズ   90mm x 140mm
-- USB : Type-C（電源5V供給用）
-- 外部電源 : 5VDC@300mA(USB電源を使用しない場合)　![端子台](https://www.satoparts.co.jp/products/search/SL/SL-6000-V)
-- 基板厚：1.6mm
-- 追加機能：
-   - Power用LED 有り
-   - RUN/LINK0,1用LED 有り
-   - パルストランス内蔵Ethernetコネクタ
-   - STM32マイコン仕様（プログラム書き込み済み）
-   - LED x 16ch
-   - プッシュSW x 8ch
-   - トグルSW x 6ch
-   - ブザー x 1ch
-   - ET9400　CTTテスト済み
+### TwinCAT 3（Windows）
 
-# 機能
+| 順番 | 手順書 | PDF |
+|:---:|---|:---:|
+| 1 | [TwinCAT 3をインストールする](./docs/TwinCATインストール手順.md) | [PDF](./docs/pdf/TwinCATインストール手順.pdf) |
+| 2 | [StarterKitをスキャンする（FreeRun）](./docs/TwinCAT_EtherCATスキャン手順.md) | [PDF](./docs/pdf/TwinCAT_EtherCATスキャン手順.pdf) |
 
-本デバイスは、LEDおよびブザーを制御するRxPDOと、押しボタンおよびトグルスイッチの状態を取得するTxPDOを備えています。
+![TwinCATで接続した画面](./docs/images_twincat_scan/08_online.png)
+
+### Linux（Ubuntu 24.04）
+
+どちらも1冊だけで、環境構築からLEDの点灯まで進められます。
+
+| 手順書 | PDF | サンプルコード |
+|---|:---:|---|
+| [SOEMを使う](./docs/Ubuntu_SOEM環境構築手順.md) | [PDF](./docs/pdf/Ubuntu_SOEM環境構築手順.pdf) | [led_soem.c](./docs/src_linux/led_soem.c) |
+| [IgH EtherCAT Masterを使う](./docs/Ubuntu_IgH環境構築手順.md) | [PDF](./docs/pdf/Ubuntu_IgH環境構築手順.pdf) | [led_igh.c](./docs/src_linux/led_igh.c) |
+
+## ESIファイル
+
+[EtherCAT_ESI](https://github.com/ArtifactNoise/EtherCAT_ESI) からダウンロードをお願いします。機器の製品コードに合うファイルを使ってください。
+
+| ベンダーID | 製品コード | リビジョン | ESIファイル |
+|:---:|:---:|:---:|---|
+| `0x0A68` | `0x0103` | `0x0001` | [ArtifactNoise_EtherCAT_StarterKit_0x0103.xml](https://github.com/ArtifactNoise/EtherCAT_ESI/blob/main/ArtifactNoise_EtherCAT_StarterKit_0x0103.xml) |
+| `0x0A68` | `0x0102` | `0x0001` | [ArtifactNoise_EtherCAT_StarterKit.xml](https://github.com/ArtifactNoise/EtherCAT_ESI/blob/main/ArtifactNoise_EtherCAT_StarterKit.xml) |
+
+手順書とサンプルコードは、製品コード `0x0103` の機器で確認しています。
+
+## 仕様
+
+| 項目 | 内容 |
+|---|---|
+| 基板サイズ | 90 mm × 140 mm、厚さ 1.6 mm |
+| 電源 | USB Type-C（5 V供給用） |
+| 外部電源 | 5 V DC 300 mA（USB電源を使用しない場合、[端子台 SL-6000-V](https://www.satoparts.co.jp/products/search/SL/SL-6000-V)） |
+| 通信ポート | パルストランス内蔵Ethernetコネクタ × 2 |
+| マイコン | STM32（プログラム書き込み済み） |
+| 出力 | LED × 16、ブザー × 1 |
+| 入力 | プッシュスイッチ × 8、トグルスイッチ × 6 |
+| 状態表示LED | Power、RUN、LINK0、LINK1 |
+| テスト | ET9400 CTT（EtherCATコンフォーマンステストツール）でテスト済み |
+
+## PDO（通信データ）
+
+LEDとブザーを制御するRxPDOと、スイッチの状態を取得するTxPDOを備えています。
+
+![PLCとStarterKitがやり取りするデータ](./docs/images_starterkit/03_pdo.png)
+
+| 方向 | PDO | データ構成 | 合計 |
+|---|---|---|---:|
+| Master → Slave | RxPDO `0x1600` | `LED_Outputs`（16 bit）＋ `BUZZER`（1 bit） | 17 bit |
+| Slave → Master | TxPDO `0x1A00` | `Push_SW`（8 bit）＋ `Toggle_SW`（8 bit） | 16 bit |
 
 ### RxPDO：出力データ
 
 EtherCATマスターからスレーブへ送信される制御データです。
 
-#### PDO設定
-
-| 項目           |    設定値    | 説明                  |
-| ------------ | :-------: | ------------------- |
-| PDO方向        |   RxPDO   | マスターからスレーブへの出力      |
-| PDO Index    |  `0x1600` | 出力用PDOマッピング         |
-| PDO Name     | `Outputs` | PDOの名称              |
-| Sync Manager |   `SM0`   | 出力データの転送に使用         |
-| Fixed        |    Yes    | PDOマッピングは固定         |
-| Mandatory    |    Yes    | 必須PDOとして定義          |
-| データ長         |   17 bit  | LED 16 bit＋ブザー1 bit |
-
-#### PDOエントリ
-
-|  オフセット |   Index  | SubIndex | Name          | Data Type | Bit Length | 内容        |
-| -----: | :------: | :------: | ------------- | :-------: | ---------: | --------- |
-|  Bit 0 | `0x0001` |  `0x01`  | `LED_Outputs` |   `UINT`  |     16 bit | 16点のLED出力 |
-| Bit 16 | `0x0002` |  `0x01`  | `BUZZER`      |   `BOOL`  |      1 bit | ブザー出力     |
+| オフセット | Index | SubIndex | Name | Data Type | Bit Length | 内容 |
+|---:|:---:|:---:|---|:---:|---:|---|
+| Bit 0 | `0x0001` | `0x01` | `LED_Outputs` | `UINT` | 16 bit | 16点のLED出力 |
+| Bit 16 | `0x0002` | `0x01` | `BUZZER` | `BOOL` | 1 bit | ブザー出力 |
 
 ### TxPDO：入力データ
 
 EtherCATスレーブからマスターへ送信される入力状態です。
 
-#### PDO設定
+| オフセット | Index | SubIndex | Name | Data Type | Bit Length | 内容 |
+|---:|:---:|:---:|---|:---:|---:|---|
+| Bit 0 | `0x0001` | `0x01` | `Push_SW` | `USINT` | 8 bit | 押しボタンスイッチの入力状態 |
+| Bit 8 | `0x0002` | `0x01` | `Toggle_SW` | `USINT` | 8 bit | トグルスイッチの入力状態（6点を使用） |
 
-| 項目           |    設定値   | 説明                            |
-| ------------ | :------: | ----------------------------- |
-| PDO方向        |   TxPDO  | スレーブからマスターへの入力                |
-| PDO Index    | `0x1A00` | 入力用PDOマッピング                   |
-| PDO Name     | `Inputs` | PDOの名称                        |
-| Sync Manager |   `SM1`  | 入力データの転送に使用                   |
-| Fixed        |    Yes   | PDOマッピングは固定                   |
-| Mandatory    |    Yes   | 必須PDOとして定義                    |
-| データ長         |  16 bit  | Push SW 8 bit＋Toggle SW 8 bit |
+### PDO設定
 
-#### PDOエントリ
+| 項目 | RxPDO（出力） | TxPDO（入力） |
+|---|:---:|:---:|
+| PDO Index | `0x1600` | `0x1A00` |
+| PDO Name | `Outputs` | `Inputs` |
+| Sync Manager | `SM0` | `SM1` |
+| Fixed（マッピング固定） | Yes | Yes |
+| Mandatory（必須PDO） | Yes | Yes |
 
-| オフセット |   Index  | SubIndex | Name        | Data Type | Bit Length | 内容             |
-| ----: | :------: | :------: | ----------- | :-------: | ---------: | -------------- |
-| Bit 0 | `0x0001` |  `0x01`  | `Push_SW`   |  `USINT`  |      8 bit | 押しボタンスイッチの入力状態 |
-| Bit 8 | `0x0002` |  `0x01`  | `Toggle_SW` |  `USINT`  |      8 bit | トグルスイッチの入力状態   |
+## 内容物
 
-### PDOデータ構成
-
-| 方向             | PDO            | データ構成                                 |     合計 |
-| -------------- | -------------- | ------------------------------------- | -----: |
-| Master → Slave | RxPDO `0x1600` | `LED_Outputs`（16 bit）＋`BUZZER`（1 bit） | 17 bit |
-| Slave → Master | TxPDO `0x1A00` | `Push_SW`（8 bit）＋`Toggle_SW`（8 bit）   | 16 bit |
-
-
-
-# 内容物 
-
-![商品画像](./img/1024x1024/20260617-DSC_0581.png)
-
-
-- 実装済み基板　１枚
+- 実装済み基板 1枚
 - 3Dプリント出力ケース
 - ゴム足、ネジ等
 
+![内容物](./img/1024x1024/20260617-DSC_0581.png)
 
-# 資料
+## 設計資料
 
+- [回路図（PDF）](./PDF/EtherCAT_StarterKit.pdf)
+- [基板3Dデータ（STEP）](./3D/EtherCAT_StarterKit.step)
+- [ケース3Dデータ（STL）](./3D/StartKit_BOX.stl)
 
-   ![回路図](./PDF/EtherCAT_StarterKit.pdf)
+## 販売サイト
 
-   ![基板3Dデータ](./3D/EtherCAT_StarterKit.step)　
+- [AN-229 EtherCAT StarterKit（ArtifactNoise オンラインストア）](https://artifactnoise.stores.jp/items/6a80bdc4275383192ad82ee2)
+- [お問い合わせ](https://artifactnoise.com/contact.html)
 
-   ![ケース3Dデータ](./3D/StartKit_BOX.stl)　
+## ご利用上の注意
 
+本製品は、EtherCATの評価、研究、試作、学習および技術検討を目的としたものです。産業機器や設備への組み込み、その他の実運用を前提として設計・認証された製品ではありません。
 
-##  TwinCATで接続した際の写真
+実運用に使用する場合は、利用者の責任において十分な動作確認、安全性評価および必要な対策を実施してください。本製品の使用または使用不能により生じた損害について、当方は責任を負いかねますので、あらかじめご了承ください。
 
+EtherCAT® は、ドイツのBeckhoff Automation GmbHがライセンスを供与する登録商標であり、特許取得済みの技術です。その他の製品名は、各社の商標または登録商標です。
 
-   ![商品画像](./img/640x640/スクリーンショット_2024-08-14_110521.png)
+## ライセンス
 
-##  CTT（EtherCATコンフォーマンステストツール）でテストした際の写真
-
-   ![商品画像](./img/640x640/スクリーンショット_2024-08-14_111719.png)
-
-# 販売サイト
-
-
-# トピック
+[LICENSE](./LICENSE) をご覧ください。
