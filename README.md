@@ -13,7 +13,7 @@ USB Type-Cで給電し、LANケーブルでつなげば、公開中の[手順書
 
 ![EtherCAT StarterKit](./img/1024x1024/20260617-DSC_0575.png)
 
-[購入](#販売サイト) ｜ [手順書](#手順書) ｜ [操作パネル](#操作パネルwindows) ｜ [ESIファイル](#esiファイル) ｜ [仕様](#仕様) ｜ [PDO](#pdo通信データ) ｜ [設計資料](#設計資料)
+[購入](#販売サイト) ｜ [手順書](#手順書) ｜ [EtherCATの仕組み](#ethercatの仕組み) ｜ [操作パネル](#操作パネルwindows) ｜ [ESIファイル](#esiファイル) ｜ [仕様](#仕様) ｜ [PDO](#pdo通信データ) ｜ [設計資料](#設計資料)
 
 ## 商品説明
 
@@ -68,6 +68,14 @@ StarterKitの実機を使い、画面や実行結果を確認しながら作っ�
 |---|:---:|---|
 | [SOEMを使う](./docs/Ubuntu_SOEM環境構築手順.md) | [PDF](./docs/pdf/Ubuntu_SOEM環境構築手順.pdf) | [led_soem.c](./docs/src_linux/led_soem.c) |
 | [IgH EtherCAT Masterを使う](./docs/Ubuntu_IgH環境構築手順.md) | [PDF](./docs/pdf/Ubuntu_IgH環境構築手順.pdf) | [led_igh.c](./docs/src_linux/led_igh.c) |
+
+## EtherCATの仕組み
+
+ステータス、PDO、SDO、EEPROMといった言葉を、StarterKitから読み取った実際の値を使って説明しています。
+
+- [StarterKitで学ぶEtherCATの仕組み](./docs/EtherCATの仕組み.md)（[PDF](./docs/pdf/EtherCATの仕組み.pdf)）
+
+![PDOがLEDやスイッチにつながるまで](./docs/images_mechanism/03_pdo_mapping.png)
 
 ## 操作パネル（Windows）
 
