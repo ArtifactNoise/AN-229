@@ -2,9 +2,18 @@
 
 **スイッチもLEDもブザーも、この1枚に。EtherCATを初めて触る方のための入門用スレーブです。**
 
+## 販売サイト
+
+### 🛒 [AN-229 EtherCAT StarterKit を購入する（ArtifactNoise オンラインストア）](https://artifactnoise.stores.jp/items/6a80bdc4275383192ad82ee2)
+
+LED 16個、プッシュスイッチ 8個、トグルスイッチ 6個、ブザーを載せた完成品です。はんだ付けもマイコンへの書き込みも要りません。
+USB Type-Cで給電し、LANケーブルでつなげば、公開中の[手順書](#手順書)を見ながらすぐに試せます。
+
+ご購入前のご質問は、[お問い合わせ](https://artifactnoise.com/contact.html)からお気軽にどうぞ。
+
 ![EtherCAT StarterKit](./img/1024x1024/20260617-DSC_0575.png)
 
-[手順書](#手順書) ｜ [操作パネル](#操作パネルwindows) ｜ [ESIファイル](#esiファイル) ｜ [仕様](#仕様) ｜ [PDO](#pdo通信データ) ｜ [設計資料](#設計資料) ｜ [購入](#販売サイト)
+[購入](#販売サイト) ｜ [手順書](#手順書) ｜ [操作パネル](#操作パネルwindows) ｜ [ESIファイル](#esiファイル) ｜ [仕様](#仕様) ｜ [PDO](#pdo通信データ) ｜ [設計資料](#設計資料)
 
 ## 商品説明
 
@@ -146,11 +155,6 @@ EtherCATスレーブからマスターへ送信される入力状態です。
 - [回路図（PDF）](./PDF/EtherCAT_StarterKit.pdf)
 - [基板3Dデータ（STEP）](./3D/EtherCAT_StarterKit.step)
 - [ケース3Dデータ（STL）](./3D/StartKit_BOX.stl)
-
-## 販売サイト
-
-- [AN-229 EtherCAT StarterKit（ArtifactNoise オンラインストア）](https://artifactnoise.stores.jp/items/6a80bdc4275383192ad82ee2)
-- [お問い合わせ](https://artifactnoise.com/contact.html)
 
 ## ご利用上の注意
 
