@@ -4,7 +4,7 @@
 
 ![EtherCAT StarterKit](./img/1024x1024/20260617-DSC_0575.png)
 
-[手順書](#手順書) ｜ [ESIファイル](#esiファイル) ｜ [仕様](#仕様) ｜ [PDO](#pdo通信データ) ｜ [設計資料](#設計資料) ｜ [購入](#販売サイト)
+[手順書](#手順書) ｜ [操作パネル](#操作パネルwindows) ｜ [ESIファイル](#esiファイル) ｜ [仕様](#仕様) ｜ [PDO](#pdo通信データ) ｜ [設計資料](#設計資料) ｜ [購入](#販売サイト)
 
 ## 商品説明
 
@@ -59,6 +59,15 @@ StarterKitの実機を使い、画面や実行結果を確認しながら作っ�
 |---|:---:|---|
 | [SOEMを使う](./docs/Ubuntu_SOEM環境構築手順.md) | [PDF](./docs/pdf/Ubuntu_SOEM環境構築手順.pdf) | [led_soem.c](./docs/src_linux/led_soem.c) |
 | [IgH EtherCAT Masterを使う](./docs/Ubuntu_IgH環境構築手順.md) | [PDF](./docs/pdf/Ubuntu_IgH環境構築手順.pdf) | [led_igh.c](./docs/src_linux/led_igh.c) |
+
+## 操作パネル（Windows）
+
+PLCのソフトを使わずに、画面のクリックでLEDとブザーを動かし、スイッチの状態を見られる説明用のアプリです。
+EtherCATの状態（INIT → PRE-OP → SAFE-OP → OP）も、ボタンで切り替えて試せます。
+
+![操作パネル](./software/StarterKitPanel/panel_3.png)
+
+使い方とプログラムは [StarterKit 操作パネル](./software/StarterKitPanel/README.md) をご覧ください。動かすには、PythonとNpcapが必要です。
 
 ## ESIファイル
 
